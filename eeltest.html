@@ -43,7 +43,7 @@
             text-size-adjust: 100%;
         }
 
-        /* --- CENTERED GRADIENT LOADING BAR --- */
+  /* --- CENTERED GRADIENT LOADING BAR --- */
         .loader-container {
             position: fixed;
             top: 50%;
@@ -140,6 +140,7 @@
             flex: 1;
             padding: 80px 60px;
             max-width: 950px;
+            min-width: 0;
             background-color: #ffffff;
         }
 
@@ -164,6 +165,34 @@
             padding: 20px;
             box-shadow: 4px 4px 0px #000000;
             margin-bottom: 30px;
+        }
+
+        @media (max-width: 900px) {
+            body {
+                flex-direction: column;
+                overflow-x: clip;
+            }
+
+            .loader-container {
+                left: 50%;
+            }
+
+            .sidebar {
+                position: relative;
+                top: auto;
+                left: auto;
+                width: 100%;
+                height: auto;
+                padding: 28px 20px;
+            }
+
+            main {
+                margin-left: 0;
+                width: 100%;
+                max-width: 100%;
+                min-width: 0;
+                padding: 24px 16px 60px 16px;
+            }
         }
 
         .visualizer-header {
@@ -512,10 +541,11 @@
             flex-wrap: wrap;
         }
 
-        .delay-tap-cluster {
+       .delay-tap-cluster {
             display: flex;
             align-items: center;
             gap: 10px;
+            flex-wrap: wrap;
         }
 
         .bpm-circle-wrap {
@@ -918,7 +948,7 @@
             margin-top: 6px;
         }
 
-        @media (pointer: coarse) {
+     @media (pointer: coarse) {
             .progress-bar-container {
                 height: 12px;
             }
@@ -1005,6 +1035,8 @@
             letter-spacing: 0.12em;
             color: #111111;
             margin-bottom: 4px;
+            overflow-wrap: anywhere;
+            word-break: break-word;
         }
 
         .track-actions {
@@ -1236,8 +1268,66 @@
         }
 
         @media (max-width: 768px) {
-            body {
-                flex-direction: column;
+            .visualizer-card,
+            .fx-section-box,
+            .fx-module-block,
+            .links-grid,
+            .track-card,
+            .art-stack,
+            .art-card {
+                max-width: 100%;
+                min-width: 0;
+            }
+            .delay-row {
+                flex-wrap: wrap;
+                justify-content: flex-start;
+                align-items: center;
+                gap: 8px;
+                padding-top: 9px;
+            }
+            .delay-tap-cluster {
+                flex: 1 1 auto;
+            }
+            #delayKnobsGroup,
+            .delay-row .eq-knobs-group {
+                order: 3;
+                flex: 1 1 100%;
+                width: 100%;
+                flex-wrap: nowrap;
+                justify-content: space-between;
+                align-items: flex-start;
+                gap: 4px;
+                overflow-x: visible;
+                padding-bottom: 2px;
+            }
+          #delayKnobsGroup .knob-unit {
+                flex: 1 1 0;
+                min-width: 0;
+                gap: 2px;
+            }
+            #delayKnobsGroup .knob-dial,
+            #delayKnobsGroup .knob-dial:hover,
+            #delayKnobsGroup .knob-dial.active {
+                width: 36px;
+                height: 36px;
+            }
+            #delayKnobsGroup .knob-indicator {
+                top: 2px;
+                width: 2px;
+                height: 11px;
+                transform-origin: 50% 16px;
+            }
+            #delayKnobsGroup .knob-title {
+                font-size: 0.56rem;
+                letter-spacing: 0.04em;
+            }
+            #delayKnobsGroup .knob-val {
+                font-size: 0.68rem;
+                letter-spacing: 0;
+            }
+            #delayKnobsGroup .knob-sub {
+                font-size: 0.58rem;
+                letter-spacing: 0;
             }
             .sidebar {
                 position: relative;
@@ -1249,6 +1339,7 @@
                 margin-left: 0;
                 padding: 24px 16px 60px 16px;
                 max-width: 100%;
+                min-width: 0;
             }
             .loader-container {
                 left: 50%;
@@ -1272,50 +1363,50 @@
                 padding: 10px;
                 margin-bottom: 10px;
             }
-            .eq-row,
-            .delay-row {
+            .eq-row {
                 gap: 8px;
                 padding-top: 9px;
             }
-            .eq-knobs-group {
-                flex-wrap: wrap;
-                justify-content: space-evenly;
+            .eq-knobs-group:not(#delayKnobsGroup) {
+                flex-wrap: nowrap;
+                justify-content: space-between;
                 align-items: flex-start;
-                gap: 8px 6px;
+                gap: 4px;
                 overflow-x: visible;
                 padding-bottom: 2px;
                 width: 100%;
             }
-            .knob-unit {
-                flex: 0 1 auto;
-                min-width: 58px;
+            .eq-knobs-group:not(#delayKnobsGroup) .knob-unit {
+                flex: 1 1 0;
+                min-width: 0;
                 gap: 2px;
             }
-            .knob-dial,
-            .knob-dial:hover,
-            .knob-dial.active {
-                width: 44px;
-                height: 44px;
+            .eq-knobs-group:not(#delayKnobsGroup) .knob-dial,
+            .eq-knobs-group:not(#delayKnobsGroup) .knob-dial:hover,
+            .eq-knobs-group:not(#delayKnobsGroup) .knob-dial.active {
+                width: 34px;
+                height: 34px;
             }
-            .knob-indicator {
+            .eq-knobs-group:not(#delayKnobsGroup) .knob-indicator {
                 top: 2px;
-                width: 2.5px;
-                height: 14px;
-                transform-origin: 50% 20px;
+                width: 2px;
+                height: 10px;
+                transform-origin: 50% 15px;
             }
-            .knob-title {
-                font-size: 0.64rem;
-                letter-spacing: 0.08em;
+            .eq-knobs-group:not(#delayKnobsGroup) .knob-title {
+                font-size: 0.54rem;
+                letter-spacing: 0.03em;
                 white-space: nowrap;
             }
-            .knob-val {
-                font-size: 0.78rem;
-                letter-spacing: 0.02em;
+            .eq-knobs-group:not(#delayKnobsGroup) .knob-val {
+                font-size: 0.64rem;
+                letter-spacing: 0;
                 min-width: 0;
                 white-space: nowrap;
             }
-            .knob-sub {
-                font-size: 0.68rem;
+            .eq-knobs-group:not(#delayKnobsGroup) .knob-sub {
+                font-size: 0.54rem;
+                letter-spacing: 0;
                 white-space: nowrap;
             }
             .bpm-circle {
@@ -1339,6 +1430,26 @@
             }
             .tap-meta {
                 font-size: 0.78rem;
+            }
+            .fx-select-row {
+                flex-wrap: wrap;
+                gap: 6px;
+            }
+            .fx-select-label {
+                min-width: 0;
+            }
+            .fx-select {
+                flex: 1 1 140px;
+                max-width: 100%;
+                min-width: 0;
+                font-size: 0.8rem;
+            }
+            .grain-playhead-box {
+                flex-wrap: wrap;
+            }
+            .grain-playhead-track {
+                min-width: 110px;
+                flex: 1 1 120px;
             }
             .track-card {
                 flex-direction: column;
@@ -1385,7 +1496,6 @@
     </style>
 </head>
 <body>
-
     <!-- Centered White-to-Red Gradient Loading Bar -->
     <div class="loader-container">
         <div class="loader-bar" id="loader-bar"></div>
@@ -1876,78 +1986,78 @@
                             </div>
                         </div>
 
-                        <!-- Redux Module -->
-                        <div class="fx-module-block">
-                            <div class="fx-module-top" id="reduxModuleTop">
-                                <span class="fx-module-name">REDUX (DRY 0 → WET 100)</span>
-                                <button type="button" class="deck-btn" id="reduxToggleBtn" aria-pressed="false" title="Click to toggle & show Redux">RDX</button>
-                            </div>
-                            <div class="collapsible-block" id="reduxBodyGroup">
-                                <div class="fx-select-row">
-                                    <span class="fx-select-label">FILTER</span>
-                                    <button type="button" class="redux-toggle-pill" id="reduxFilterPreBtn" aria-pressed="false">PRE</button>
-                                    <button type="button" class="redux-toggle-pill" id="reduxFilterPostBtn" aria-pressed="false">POST</button>
-                                    <button type="button" class="redux-toggle-pill" id="reduxDcShiftBtn" aria-pressed="false" style="margin-left:8px;">DC SHIFT</button>
-                                </div>
+                      <!-- Redux Module -->
+<div class="fx-module-block">
+    <div class="fx-module-top" id="reduxModuleTop">
+        <span class="fx-module-name">REDUX (DRY 0 → WET 100)</span>
+        <button type="button" class="deck-btn" id="reduxToggleBtn" aria-pressed="false" title="Click to toggle & show Redux">RDX</button>
+    </div>
 
-                                <div class="eq-knobs-group" id="reduxKnobsGroup">
-                                    <div class="knob-unit">
-                                        <span class="knob-title">RATE</span>
-                                        <div class="knob-dial" id="reduxRateKnob" role="slider" tabindex="0" aria-label="Redux sample rate in kHz" aria-valuemin="0.2" aria-valuemax="48" aria-valuenow="40" title="Sample rate reduction (0.2kHz–48.0kHz). Double-click to reset (40.0kHz).">
-                                            <div class="knob-indicator" id="reduxRateIndicator"></div>
-                                        </div>
-                                        <span class="knob-val" id="reduxRateValue">40.0kHz</span>
-                                        <span class="knob-sub">SRATE</span>
-                                    </div>
+    <div class="collapsible-block" id="reduxBodyGroup">
+        <div class="fx-select-row">
+            <span class="fx-select-label">FILTER</span>
+            <button type="button" class="redux-toggle-pill" id="reduxFilterPreBtn" aria-pressed="false">PRE</button>
+            <button type="button" class="redux-toggle-pill" id="reduxFilterPostBtn" aria-pressed="false">POST</button>
+            <button type="button" class="redux-toggle-pill" id="reduxDcShiftBtn" aria-pressed="false" style="margin-left:8px;">DC SHIFT</button>
+        </div>
 
-                                    <div class="knob-unit">
-                                        <span class="knob-title">BITS</span>
-                                        <div class="knob-dial" id="reduxBitsKnob" role="slider" tabindex="0" aria-label="Redux bit depth" aria-valuemin="1" aria-valuemax="16" aria-valuenow="12" title="Bit depth reduction (1 bit–16 bits). Double-click to reset (12).">
-                                            <div class="knob-indicator" id="reduxBitsIndicator"></div>
-                                        </div>
-                                        <span class="knob-val" id="reduxBitsValue">12</span>
-                                        <span class="knob-sub">DEPTH</span>
-                                    </div>
+        <div class="eq-knobs-group" id="reduxKnobsGroup">
+            <div class="knob-unit">
+                <span class="knob-title">RATE</span>
+                <div class="knob-dial" id="reduxRateKnob" role="slider" tabindex="0" aria-label="Redux sample rate in kHz" aria-valuemin="0.2" aria-valuemax="48" aria-valuenow="40" title="Sample rate reduction (0.2kHz–48.0kHz). Double-click to reset (40.0kHz).">
+                    <div class="knob-indicator" id="reduxRateIndicator"></div>
+                </div>
+                <span class="knob-val" id="reduxRateValue">40.0kHz</span>
+                <span class="knob-sub">SRATE</span>
+            </div>
 
-                                    <div class="knob-unit">
-                                        <span class="knob-title">JITTER</span>
-                                        <div class="knob-dial" id="reduxJitterKnob" role="slider" tabindex="0" aria-label="Redux clock jitter percentage" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" title="Sample rate clock jitter (0%–100%). Double-click to reset (0%).">
-                                            <div class="knob-indicator" id="reduxJitterIndicator"></div>
-                                        </div>
-                                        <span class="knob-val" id="reduxJitterValue">0%</span>
-                                        <span class="knob-sub">CLOCK</span>
-                                    </div>
+            <div class="knob-unit">
+                <span class="knob-title">BITS</span>
+                <div class="knob-dial" id="reduxBitsKnob" role="slider" tabindex="0" aria-label="Redux bit depth" aria-valuemin="1" aria-valuemax="16" aria-valuenow="16" title="Bit depth reduction (1 bit–16 bits). Double-click to reset (16).">
+                    <div class="knob-indicator" id="reduxBitsIndicator"></div>
+                </div>
+                <span class="knob-val" id="reduxBitsValue">16</span>
+                <span class="knob-sub">DEPTH</span>
+            </div>
 
-                                    <div class="knob-unit">
-                                        <span class="knob-title">SHAPE</span>
-                                        <div class="knob-dial" id="reduxShapeKnob" role="slider" tabindex="0" aria-label="Redux wave shaping percentage" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" title="Quantizer curve wave shaping (0%–100%). Double-click to reset (0%).">
-                                            <div class="knob-indicator" id="reduxShapeIndicator"></div>
-                                        </div>
-                                        <span class="knob-val" id="reduxShapeValue">0%</span>
-                                        <span class="knob-sub">CURVE</span>
-                                    </div>
+            <div class="knob-unit">
+                <span class="knob-title">JITTER</span>
+                <div class="knob-dial" id="reduxJitterKnob" role="slider" tabindex="0" aria-label="Redux clock jitter percentage" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" title="Sample rate clock jitter (0%–100%). Double-click to reset (0%).">
+                    <div class="knob-indicator" id="reduxJitterIndicator"></div>
+                </div>
+                <span class="knob-val" id="reduxJitterValue">0%</span>
+                <span class="knob-sub">CLOCK</span>
+            </div>
 
-                                    <div class="knob-unit">
-                                        <span class="knob-title">FILTER</span>
-                                        <div class="knob-dial" id="reduxFilterKnob" role="slider" tabindex="0" aria-label="Redux filter frequency or resonance" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" title="Pre/Post filter position (0–100). Double-click to reset (0).">
-                                            <div class="knob-indicator" id="reduxFilterIndicator"></div>
-                                        </div>
-                                        <span class="knob-val" id="reduxFilterValue">0.00</span>
-                                        <span class="knob-sub">PRE/POST</span>
-                                    </div>
+            <div class="knob-unit">
+                <span class="knob-title">SHAPE</span>
+                <div class="knob-dial" id="reduxShapeKnob" role="slider" tabindex="0" aria-label="Redux wave shaping percentage" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" title="Quantizer curve wave shaping (0%–100%). Double-click to reset (0%).">
+                    <div class="knob-indicator" id="reduxShapeIndicator"></div>
+                </div>
+                <span class="knob-val" id="reduxShapeValue">0%</span>
+                <span class="knob-sub">CURVE</span>
+            </div>
 
-                                    <div class="knob-unit">
-                                        <span class="knob-title">DRY / WET</span>
-                                        <div class="knob-dial" id="reduxMixKnob" role="slider" tabindex="0" aria-label="Redux dry wet mix" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" title="0% = 100% Dry, 100% = 100% Wet. Double-click to reset (0%).">
-                                            <div class="knob-indicator" id="reduxMixIndicator"></div>
-                                        </div>
-                                        <span class="knob-val" id="reduxMixValue">0%</span>
-                                        <span class="knob-sub">0–100%</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+            <div class="knob-unit">
+                <span class="knob-title">FILTER</span>
+                <div class="knob-dial" id="reduxFilterKnob" role="slider" tabindex="0" aria-label="Redux filter frequency or resonance" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" title="Pre/Post filter position (0–100). Double-click to reset (0).">
+                    <div class="knob-indicator" id="reduxFilterIndicator"></div>
+                </div>
+                <span class="knob-val" id="reduxFilterValue">0.00</span>
+                <span class="knob-sub">PRE/POST</span>
+            </div>
 
+            <div class="knob-unit">
+                <span class="knob-title">DRY / WET</span>
+                <div class="knob-dial" id="reduxMixKnob" role="slider" tabindex="0" aria-label="Redux dry wet mix" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" title="0% = 100% Dry, 100% = 100% Wet. Double-click to reset (0%).">
+                    <div class="knob-indicator" id="reduxMixIndicator"></div>
+                </div>
+                <span class="knob-val" id="reduxMixValue">0%</span>
+                <span class="knob-sub">0–100%</span>
+            </div>
+        </div>
+    </div>
+</div>
                         <p class="fx-note">Dynamic Tube &amp; Redux run pre-EQ; Granulator uses a live granular stream + cached/decoded track buffer with a looping playhead. All wet mixes default to 0% when opened.</p>
                     </div>
                 </div>
@@ -1957,13 +2067,13 @@
             <div class="links-grid">
 
                 <!-- Eel (Instrumental) Track Card -->
-                <div class="track-card" data-src="audio/Eel (Instrumental).mp3" data-title="Eel (Instrumental)" onclick="toggleTrack(this)">
+                <div class="track-card" data-src="audio/Eel SMOL.mp3" data-title="Eel (Instrumental)" onclick="toggleTrack(this)">
                     <div>
                         <div class="link-tag">Track 01</div>
                         <div class="link-title">Eel (Instrumental)</div>
                     </div>
                     <div class="track-actions">
-                        <a href="audio/Eel (Instrumental).mp3" download="Eel (Instrumental).mp3" class="download-btn" onclick="event.stopPropagation()">DOWNLOAD</a>
+                        <a href="audio/Eel SMOL.mp3" download="Eel" class="download-btn" onclick="event.stopPropagation()">DOWNLOAD</a>
                         <div class="play-indicator">PLAY</div>
                     </div>
                 </div>
@@ -2211,7 +2321,7 @@
             tubeOutputDb: 0,
             tubeMix: 0,
             reduxRateKhz: 40.0,
-            reduxBits: 12,
+            reduxBits: 16,
             reduxJitterPct: 0,
             reduxShapePct: 0,
             reduxFilterAmt: 0,
@@ -2991,17 +3101,16 @@
             const gWetNorm = grainActive ? Math.max(0, Math.min(1, fxState.grainMix / 100)) : 0;
             const oWetNorm = oscDlyActive ? Math.max(0, Math.min(1, fxState.oscMix / 100)) : 0;
             const tWetNorm = tubeActive ? Math.max(0, Math.min(1, fxState.tubeMix / 100)) : 0;
-            const xWetNorm = (effectsRackOpen && reduxActive) ? Math.max(0, Math.min(1, fxState.reduxMix / 100)) : 0;
-const rWetNorm = revActive ? Math.max(0, Math.min(1, fxState.revMix / 100)) : 0;
+            const xWetNorm = reduxActive ? Math.max(0, Math.min(1, fxState.reduxMix / 100)) : 0;
+            const rWetNorm = revActive ? Math.max(0, Math.min(1, fxState.revMix / 100)) : 0;
 
-const reduxDryGain = 1 - xWetNorm;
-const dryFromMix = Math.min(
-    equalPowerDryGain(dWetNorm),
-    equalPowerDryGain(gWetNorm),
-    equalPowerDryGain(oWetNorm),
-    equalPowerDryGain(tWetNorm),
-    reduxDryGain
-);
+            const dryFromMix = Math.min(
+                equalPowerDryGain(dWetNorm),
+                equalPowerDryGain(gWetNorm),
+                equalPowerDryGain(oWetNorm),
+                equalPowerDryGain(tWetNorm),
+                equalPowerDryGain(xWetNorm)
+            );
             const revDryTrim = rWetNorm > 0.75 ? (1 - (rWetNorm - 0.75) * 0.4) : 1;
             smoothParam(dryPathGain.gain, Math.max(0, Math.min(1, dryFromMix * revDryTrim)), 0.02);
         }
@@ -3094,7 +3203,7 @@ const dryFromMix = Math.min(
             syncTubeGraph(envDriveModDb);
         }
 
-       function syncReduxGraph() {
+        function syncReduxGraph() {
             if (!webAudioReady || !audioCtx || !reduxPreFilter || !reduxPostFilter || !reduxWetGain) return;
             const fPos = Math.max(0, Math.min(1, fxState.reduxFilterAmt / 100));
             const cutoffHz = clampNyquistHz(80 + Math.pow(fPos, 1.4) * 21000, 80);
@@ -3105,7 +3214,7 @@ const dryFromMix = Math.min(
             smoothParam(reduxPreFilter.frequency, preActive ? cutoffHz : clampNyquistHz(24000, 1000), 0.02);
             smoothParam(reduxPostFilter.frequency, postActive ? cutoffHz : clampNyquistHz(24000, 1000), 0.02);
 
-            const wetNorm = (effectsRackOpen && reduxActive) ? Math.max(0, Math.min(1, fxState.reduxMix / 100)) : 0;
+            const wetNorm = reduxActive ? (fxState.reduxMix / 100) : 0;
             const wetAmt = wetNorm > 0 ? equalPowerWetGain(wetNorm) : 0;
             smoothParam(reduxWetGain.gain, wetAmt, 0.02);
             syncDryWetBalance();
@@ -3503,7 +3612,7 @@ const dryFromMix = Math.min(
                         const output = event.outputBuffer;
                         const sr = audioCtx.sampleRate || 44100;
 
-                        if (!effectsRackOpen || !reduxActive || fxState.reduxMix <= 0) {
+                       if (!reduxActive || fxState.reduxMix <= 0) {
                             for (let ch = 0; ch < output.numberOfChannels; ch++) {
                                 output.getChannelData(ch).set(input.getChannelData(ch));
                             }
@@ -3537,7 +3646,7 @@ const dryFromMix = Math.min(
                                     const shaped = Math.tanh(q * (1 + shapeAmt * 4.5)) / Math.tanh(1 + shapeAmt * 4.5);
                                     q = q * (1 - shapeAmt) + shaped * shapeAmt;
                                 }
-                                outData[i] = Math.max(-1, Math.min(1, q + dcOffset));
+                            outData[i] = Math.max(-1, Math.min(1, q + dcOffset));
                             }
 
                             phaseHold[ch] = ph;
@@ -3703,8 +3812,9 @@ const dryFromMix = Math.min(
                 } else {
                     reduxPreFilter.connect(reduxPostFilter);
                 }
-                reduxPostFilter.connect(reduxWetGain);
+               reduxPostFilter.connect(reduxWetGain);
                 reduxWetGain.connect(eqInputBus);
+                reduxWetGain.connect(preMaximizerBus);
 
                 // 4) EQ chain (HPF -> Bass -> Mids -> Treble -> LPF)
                 eqInputBus.connect(hpfFilter);
@@ -4611,7 +4721,7 @@ const dryFromMix = Math.min(
             stateKey: 'reduxBits',
             minVal: 1,
             maxVal: 16,
-            resetVal: 12,
+            resetVal: 16,
             formatFn: v => String(Math.round(v)),
             snapZero: false,
             targetStore: fxState,
